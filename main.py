@@ -8,7 +8,7 @@ from its highest close since entry. Cash is the default in a falling market,
 which is what lets it beat the buy-and-hold baseline there; late in the
 window the momentum threshold relaxes to zero if too few orders have been
 sent, so the minimum-trades guardrail stays reachable. No clock, no network,
-no randomness: identical bars give identical orders.
+no randomness: identical bars give identical orders, every run.
 """
 
 import os
@@ -22,7 +22,7 @@ REBALANCE_EVERY = 12    # bars between rebalances
 MAX_PICKS = 4
 MOMENTUM_MIN = 0.01     # +1% over the lookback
 TARGET_WEIGHT_BPS = 2400
-TRAILING_STOP = 0.03
+TRAILING_STOP = 0.03    # exit 3% below the highest close since entry
 MAX_SLIPPAGE_BPS = 100
 LATE_BAR = 54           # relax the threshold after this many tradable bars
 MIN_ORDERS = 8
